@@ -1,0 +1,935 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cipta Ramya - Produk Unggulan Jogja</title>
+  <style>
+    /* Reset and Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    :root {
+      /* Light Mode */
+      --bg-primary: #ffffff;
+      --bg-secondary: #f5f5f5;
+      --text-primary: #000000;
+      --text-secondary: #555555;
+      --accent: #FF6B35;
+      --border: #dddddd;
+      --card-bg: #ffffff;
+      --scrollbar-bg: #cccccc;
+      --scrollbar-thumb: var(--accent);
+    }
+    .dark-mode {
+      /* Dark Mode */
+      --bg-primary: #1e1e1e;
+      --bg-secondary: #2d2d2d;
+      --text-primary: #ffffff;
+      --text-secondary: #aaaaaa;
+      --accent: #FF6B35;
+      --border: #444444;
+      --card-bg: #2a2a2a;
+      --scrollbar-bg: #444444;
+      --scrollbar-thumb: var(--accent);
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.3s, color 0.3s;
+      line-height: 1.6;
+      scrollbar-width: thin;
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-bg);
+    }
+    body::-webkit-scrollbar {
+      width: 10px;
+    }
+    body::-webkit-scrollbar-track {
+      background: var(--scrollbar-bg);
+    }
+    body::-webkit-scrollbar-thumb {
+      background-color: var(--scrollbar-thumb);
+      border-radius: 10px;
+      border: 2px solid var(--scrollbar-bg);
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    ul {
+      list-style: none;
+    }
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+    /* Typography */
+    h1, h2, h3, h4 {
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+    h1 {
+      font-size: 2.5rem;
+    }
+    h2 {
+      font-size: 2rem;
+    }
+    h3 {
+      font-size: 1.5rem;
+    }
+    p {
+      margin-bottom: 1rem;
+      color: var(--text-secondary);
+    }
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+    .btn:hover {
+      background-color: #e55a2b;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    .btn-outline {
+      background-color: transparent;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+    }
+    .btn-outline:hover {
+      background-color: var(--accent);
+      color: white;
+    }
+    /* Header & Navigation */
+    header {
+      background-color: var(--bg-secondary);
+      padding: 1rem 0;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--accent);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+    .nav-links a {
+      font-weight: 600;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--accent);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background-color: var(--text-primary);
+      margin: 3px 0;
+      transition: 0.3s;
+    }
+    /* Hero Section */
+    .hero {
+      padding: 120px 0 60px;
+      text-align: center;
+      background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+    }
+    .hero h1 {
+      margin-bottom: 1rem;
+      font-size: 3rem;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+    }
+    /* Sections */
+    section {
+      padding: 60px 0;
+    }
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    /* Cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .card {
+      background-color: var(--card-bg);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+    .card-img {
+      width: 100%;
+      height: 200px;
+      background-color: var(--bg-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .card-content {
+      padding: 1.5rem;
+    }
+    .card h3 {
+      margin-bottom: 0.5rem;
+    }
+    .price {
+      color: var(--accent);
+      font-weight: bold;
+      font-size: 1.2rem;
+      margin: 0.5rem 0;
+    }
+    .rating {
+      color: #FFD700;
+      margin: 1.5rem 0;
+      font-weight: bold;
+    }
+    .add-to-cart {
+      width: 100%;
+      margin-top: 1rem;
+    }
+    /* Shop Details */
+    .shop-info {
+      background-color: var(--card-bg);
+      padding: 2rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+    }
+    .shop-info h3 {
+      margin-bottom: 1rem;
+    }
+    .shop-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .shop-detail-item {
+      padding: 1rem;
+      background-color: var(--bg-secondary);
+      border-radius: 5px;
+    }
+    /* Settings */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .setting-card {
+      background-color: var(--card-bg);
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .setting-card h3 {
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+    .theme-toggle {
+      display: flex;
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .theme-btn {
+      padding: 8px 16px;
+      border: 2px solid var(--border);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      cursor: pointer;
+      border-radius: 5px;
+      transition: all 0.3s ease;
+    }
+    .theme-btn.active {
+      border-color: var(--accent);
+      background-color: var(--accent);
+      color: white;
+    }
+    .history-item {
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .history-item:last-child {
+      border-bottom: none;
+    }
+    /* Footer */
+    footer {
+      background-color: var(--accent);
+      padding: 2rem 0;
+      text-align: center;
+      color: white;
+    }
+    .footer-text {
+      color: white;
+      font-size: 1rem;
+      font-weight: bold;
+    }
+
+    /* ✅ UPDATED: Intro Screen with Background Image */
+    .intro-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+        url('https://kotajogja.co.id/wp-content/uploads/2023/12/Keindahan-Sunset-di-Kawasan-Wisata-Tugu-Jogja.jpg') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      transition: opacity 0.5s, visibility 0.5s;
+      color: white;
+    }
+    .intro-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .intro-screen h1 {
+      font-size: 3rem;
+      margin-bottom: 2rem;
+      color: white;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+    .intro-screen p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      text-align: center;
+      color: white;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    }
+    /* End Intro Screen */
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hamburger {
+        display: flex;
+      }
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 70px);
+        background-color: var(--bg-secondary);
+        flex-direction: column;
+        align-items: center;
+        padding-top: 2rem;
+        transition: left 0.3s ease;
+      }
+      .nav-links.active {
+        left: 0;
+      }
+      .nav-links a {
+        padding: 1rem 0;
+        font-size: 1.2rem;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .hero p {
+        font-size: 1rem;
+      }
+      h1 {
+        font-size: 2rem;
+      }
+      h2 {
+        font-size: 1.5rem;
+      }
+      .intro-screen h1 {
+        font-size: 2.2rem;
+      }
+      .intro-screen p {
+        font-size: 1rem;
+      }
+    }
+
+    /* Hidden classes for page navigation */
+    .hidden {
+      display: none;
+    }
+
+    /* Cart Button */
+    #cartButton {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 60px;
+      height: 60px;
+      background-color: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      font-size: 24px;
+      cursor: pointer;
+      z-index: 1500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(255, 107, 53, 0.4);
+      transition: all 0.3s ease;
+    }
+    #cartButton:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 16px rgba(255, 107, 53, 0.6);
+    }
+    .cart-count-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background-color: white;
+      color: var(--accent);
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      font-size: 12px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--accent);
+    }
+
+    /* Cart Modal */
+    .cart-modal {
+      position: fixed;
+      top: 0;
+      right: -400px;
+      width: 350px;
+      height: 100vh;
+      background-color: var(--card-bg);
+      box-shadow: -5px 0 15px rgba(0,0,0,0.2);
+      z-index: 1500;
+      transition: right 0.3s ease;
+      padding: 2rem;
+      overflow-y: auto;
+    }
+    .cart-modal.open {
+      right: 0;
+    }
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+    .cart-items {
+      margin-bottom: 2rem;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .cart-total {
+      font-size: 1.2rem;
+      font-weight: bold;
+      text-align: right;
+    }
+    .cart-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.5);
+      z-index: 1400;
+      display: none;
+    }
+    .cart-overlay.open {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <!-- ✅ Intro Screen with Background Image -->
+  <div class="intro-screen" id="introScreen">
+    <h1>Cipta Ramya</h1>
+    <p>Menyediakan berbagai produk unggulan dari Jogja</p>
+    <button class="btn" id="startBtn">Mulai</button>
+  </div>
+
+  <!-- Header -->
+  <header id="header">
+    <div class="container header-container">
+      <div class="logo">Cipta Ramya</div>
+      <nav>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home" class="nav-link">Beranda</a></li>
+          <li><a href="#products" class="nav-link">Produk</a></li>
+          <li><a href="#shops" class="nav-link">Toko</a></li>
+          <li><a href="#settings" class="nav-link">Pengaturan</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Cart Button -->
+  <button id="cartButton">
+    🛒
+    <span class="cart-count-badge" id="cartCount">0</span>
+  </button>
+
+  <!-- Cart Modal -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="cart-modal" id="cartModal">
+    <div class="cart-header">
+      <h3>Keranjang Belanja</h3>
+      <span style="cursor:pointer;font-size:1.5rem;" id="closeCart">×</span>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-total" id="cartTotal">Total: Rp 0</div>
+    <button class="btn" style="width:100%;margin-top:1rem;" id="checkoutBtn">Checkout</button>
+  </div>
+
+  <!-- Main Content -->
+  <main id="mainContent">
+    <section id="home" class="hero">
+      <div class="container">
+        <h1>Selamat Datang di Cipta Ramya</h1>
+        <p>Menyediakan berbagai produk unggulan dari berbagai toko di Yogyakarta...</p>
+        <p>Yogyakarta, kota budaya dan pendidikan...</p>
+      </div>
+      <div class="container">
+        <div class="section-title">
+          <h2>Produk Unggulan</h2>
+          <p>Produk terbaik dari toko-toko pilihan di Jogja</p>
+        </div>
+        <div class="cards" id="featuredProducts"></div>
+      </div>
+      <div class="container">
+        <div class="section-title">
+          <h2>Toko Pilihan</h2>
+          <p>Toko-toko terbaik yang menjual produk unggulan Jogja</p>
+        </div>
+        <div class="cards" id="featuredShops"></div>
+      </div>
+    </section>
+
+    <!-- Other sections remain unchanged -->
+    <section id="products" class="hidden">
+      <div class="container">
+        <div class="section-title"><h2>Semua Produk</h2></div>
+        <div class="cards" id="allProducts"></div>
+      </div>
+    </section>
+    <section id="shops" class="hidden">
+      <div class="container">
+        <div class="section-title"><h2>Semua Toko</h2></div>
+        <div class="cards" id="allShops"></div>
+      </div>
+    </section>
+    <section id="shop-detail" class="hidden">
+      <div class="container">
+        <div class="shop-info" id="shopDetailInfo"></div>
+        <div class="cards" id="shopProducts"></div>
+      </div>
+    </section>
+    <section id="settings" class="hidden">
+      <div class="container">
+        <div class="section-title"><h2>Pengaturan</h2></div>
+        <div class="settings-grid">
+          <div class="setting-card">
+            <h3>Tema</h3>
+            <div class="theme-toggle">
+              <button class="theme-btn active" data-theme="light">Mode Terang</button>
+              <button class="theme-btn" data-theme="dark">Mode Gelap</button>
+            </div>
+          </div>
+          <div class="setting-card">
+            <h3>Bahasa</h3>
+            <select id="languageSelect">
+              <option value="id">Bahasa Indonesia</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+          <div class="setting-card">
+            <h3>Riwayat Penelusuran</h3>
+            <div id="searchHistory"></div>
+          </div>
+          <div class="setting-card">
+            <h3>Kontak & Bantuan</h3>
+            <p>Email: kyypratama2812@gmail.com</p>
+            <p>Telepon: +62 812-1774-5524</p>
+            <button class="btn" style="margin-top:1rem;">Kirim Laporan</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p class="footer-text">&copy; 2025 Cipta Ramya.</p>
+      <p class="footer-text">Created By Kyee Web Dev | Semua hak dilindungi.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Data dan logika JavaScript tetap sama seperti file Anda
+    // (tidak diubah karena sudah berfungsi dengan baik)
+    const shops = [
+      {
+        id: 1,
+        name: "Badiyo Blangko",
+        owner: "Pak Badiyo",
+        contact: "+62 87872777626",
+        location: "Jl. Malioboro, Yogyakarta",
+        description: "Toko Blangkon terlengkap di Jogja, menyediakan blangkon dan berbagai souvenir kecil",
+        rating: 4.8,
+        imageUrl: "img/IMG_20251207_105228_437.jpg",
+        products: [
+          { id: 1, name: "Gantungan Kunci", price: 5000, imageUrl: "img/ganci-Badiyo.jpg" },
+          { id: 2, name: "Keris", price: 100000, imageUrl: "img/keris.jpeg" },
+          { id: 3, name: "Blangkon", price: 45000, imageUrl: "img/blangkon.jpg" },
+          { id: 4, name: "Kain Iket", price: 22000, imageUrl: "img/iket.jpeg" },
+          { id: 5, name: "Miniatur Kapal", price: 35000, imageUrl: "img/miniatur.jpg" }
+        ]
+      },
+      {
+        id: 2,
+        name: "Muryani Tas",
+        owner: "Bu Muryani",
+        contact: "+62 88228678611",
+        location: "Jl. Taman Siswa, Yogyakarta",
+        description: "Menyediakan Berbagai Pilihan Tas",
+        rating: 4.9,
+        imageUrl: "img/IMG_20251207_110508_791.jpg",
+        products: [
+          { id: 6, name: "Tas Selempang Kecil", price: 15000, imageUrl: "img/IMG_20251207_105951_350.jpg" },
+          { id: 7, name: "Tas Ukuran Sedang", price: 30000, imageUrl: "img/IMG_20251207_105957_389.jpg" },
+          { id: 8, name: "Tas Ukuran Besar", price: 70000, imageUrl: "img/IMG_20251207_110004_850.jpg" }
+        ]
+      },
+      {
+        id: 3,
+        name: "Rahayu Souvenir",
+        owner: "Bu Rahayu",
+        contact: "+62 85640123456",
+        location: "Jl. Parangtritis, Yogyakarta",
+        description: "Toko Berbagai Macam Souvenir dengan Harga Terjangkau",
+        rating: 4.7,
+        imageUrl: "img/IMG-20251207-WA0027.jpg",
+        products: [
+          { id: 9, name: "Magnet Kulkas", price: 20000, imageUrl: "img/IMG-20251207-WA0026.jpg" },
+          { id: 10, name: "Gantungan Kunci Kayu", price: 10000, imageUrl: "img/IMG-20251208-WA0001.jpg" },
+          { id: 11, name: "Pembatas Buku", price: 10000, imageUrl: "img/IMG-20251208-WA0002.jpg" }
+        ]
+      }
+    ];
+
+    const allProducts = [];
+    shops.forEach(shop => {
+      shop.products.forEach(product => {
+        allProducts.push({
+          ...product,
+          shopId: shop.id,
+          shopName: shop.name,
+          shopImageUrl: shop.imageUrl
+        });
+      });
+    });
+
+    let currentTheme = 'light';
+    let cart = [];
+    let searchHistory = [];
+
+    const introScreen = document.getElementById('introScreen');
+    const startBtn = document.getElementById('startBtn');
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    const cartButton = document.getElementById('cartButton');
+    const cartModal = document.getElementById('cartModal');
+    const cartOverlay = document.getElementById('cartOverlay');
+    const cartItems = document.getElementById('cartItems');
+    const cartCount = document.getElementById('cartCount');
+    const cartTotal = document.getElementById('cartTotal');
+    const closeCart = document.getElementById('closeCart');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+
+    function init() {
+      renderFeaturedProducts();
+      renderFeaturedShops();
+      renderAllProducts();
+      renderAllShops();
+      
+      startBtn.addEventListener('click', () => introScreen.classList.add('hidden'));
+      hamburger.addEventListener('click', () => navLinks.classList.toggle('active'));
+      cartButton.addEventListener('click', () => {
+        cartModal.classList.add('open');
+        cartOverlay.classList.add('open');
+      });
+      closeCart.addEventListener('click', closeCartModal);
+      cartOverlay.addEventListener('click', closeCartModal);
+      checkoutBtn.addEventListener('click', checkout);
+      
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const theme = btn.dataset.theme;
+          currentTheme = theme;
+          if (theme === 'dark') {
+            document.body.classList.add('dark-mode');
+          } else {
+            document.body.classList.remove('dark-mode');
+          }
+          document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+      
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const target = e.target.getAttribute('href').substring(1);
+          document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+          document.getElementById(target).classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          if (window.innerWidth <= 768) navLinks.classList.remove('active');
+        });
+      });
+    }
+
+    function renderFeaturedProducts() {
+      const container = document.getElementById('featuredProducts');
+      container.innerHTML = allProducts.slice(0, 3).map(p => `
+        <div class="card">
+          <div class="card-img"><img src="${p.imageUrl}" alt="${p.name}"></div>
+          <div class="card-content">
+            <h3>${p.name}</h3>
+            <p class="price">Rp ${p.price.toLocaleString('id-ID')}</p>
+            <p>Dari: ${p.shopName}</p>
+            <button class="btn add-to-cart" data-product='${JSON.stringify(p)}'>Tambah ke Keranjang</button>
+          </div>
+        </div>
+      `).join('');
+      
+      container.querySelectorAll('.add-to-cart').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const product = JSON.parse(btn.dataset.product);
+          addToCart(product);
+          addToSearchHistory(product);
+        });
+      });
+    }
+
+    function renderFeaturedShops() {
+      const container = document.getElementById('featuredShops');
+      container.innerHTML = shops.slice(0, 3).map(s => `
+        <div class="card" data-shop-id="${s.id}">
+          <div class="card-img"><img src="${s.imageUrl}" alt="${s.name}"></div>
+          <div class="card-content">
+            <h3>${s.name}</h3>
+            <p>${s.description}</p>
+            <div class="rating">⭐ ${s.rating}</div>
+            <button class="btn" onclick="viewShop(${s.id})">Lihat Toko</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAllProducts() {
+      const container = document.getElementById('allProducts');
+      container.innerHTML = allProducts.map(p => `
+        <div class="card">
+          <div class="card-img"><img src="${p.imageUrl}" alt="${p.name}"></div>
+          <div class="card-content">
+            <h3>${p.name}</h3>
+            <p class="price">Rp ${p.price.toLocaleString('id-ID')}</p>
+            <p>Dari: ${p.shopName}</p>
+            <button class="btn add-to-cart" data-product='${JSON.stringify(p)}'>Tambah ke Keranjang</button>
+          </div>
+        </div>
+      `).join('');
+      
+      container.querySelectorAll('.add-to-cart').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const product = JSON.parse(btn.dataset.product);
+          addToCart(product);
+          addToSearchHistory(product);
+        });
+      });
+    }
+
+    function renderAllShops() {
+      const container = document.getElementById('allShops');
+      container.innerHTML = shops.map(s => `
+        <div class="card" data-shop-id="${s.id}">
+          <div class="card-img"><img src="${s.imageUrl}" alt="${s.name}"></div>
+          <div class="card-content">
+            <h3>${s.name}</h3>
+            <p>${s.description}</p>
+            <div class="rating">⭐ ${s.rating}</div>
+            <button class="btn" onclick="viewShop(${s.id})">Lihat Toko</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function viewShop(shopId) {
+      const shop = shops.find(s => s.id === shopId);
+      if (!shop) return;
+      
+      document.getElementById('shopDetailInfo').innerHTML = `
+        <h2>${shop.name}</h2>
+        <div class="shop-details">
+          <div class="shop-detail-item"><strong>Pemilik:</strong><p>${shop.owner}</p></div>
+          <div class="shop-detail-item"><strong>Kontak:</strong><p>${shop.contact}</p></div>
+          <div class="shop-detail-item"><strong>Lokasi:</strong><p>${shop.location}</p></div>
+          <div class="shop-detail-item"><strong>Rating:</strong><p class="rating">⭐ ${shop.rating}</p></div>
+        </div>
+        <p>${shop.description}</p>
+      `;
+      
+      document.getElementById('shopProducts').innerHTML = shop.products.map(p => `
+        <div class="card">
+          <div class="card-img"><img src="${p.imageUrl}" alt="${p.name}"></div>
+          <div class="card-content">
+            <h3>${p.name}</h3>
+            <p class="price">Rp ${p.price.toLocaleString('id-ID')}</p>
+            <button class="btn add-to-cart" data-product='${JSON.stringify({...p, shopId: shop.id, shopName: shop.name})}'>Tambah ke Keranjang</button>
+          </div>
+        </div>
+      `).join('');
+      
+      shop.products.forEach((_, i) => {
+        document.querySelectorAll('#shopProducts .add-to-cart')[i]?.addEventListener('click', (e) => {
+          const product = JSON.parse(e.target.dataset.product);
+          addToCart(product);
+          addToSearchHistory(product);
+        });
+      });
+      
+      document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+      document.getElementById('shop-detail').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function addToCart(product) {
+      const existing = cart.find(i => i.id === product.id);
+      if (existing) existing.quantity++;
+      else cart.push({ ...product, quantity: 1 });
+      updateCart();
+    }
+
+    function updateCart() {
+      cartCount.textContent = cart.reduce((t, i) => t + i.quantity, 0);
+      cartItems.innerHTML = cart.length === 0 
+        ? '<p>Keranjang Anda kosong</p>' 
+        : cart.map(i => `
+            <div class="cart-item">
+              <div><strong>${i.name}</strong><p>Rp ${i.price.toLocaleString('id-ID')} x ${i.quantity}</p></div>
+              <div><p>Rp ${(i.price * i.quantity).toLocaleString('id-ID')}</p></div>
+            </div>
+          `).join('');
+      cartTotal.textContent = `Total: Rp ${cart.reduce((s, i) => s + (i.price * i.quantity), 0).toLocaleString('id-ID')}`;
+    }
+
+    function closeCartModal() {
+      cartModal.classList.remove('open');
+      cartOverlay.classList.remove('open');
+    }
+
+    function checkout() {
+      if (cart.length === 0) return alert('Keranjang Anda kosong!');
+      alert('Checkout berhasil! Terima kasih telah berbelanja di Cipta Ramya.');
+      cart = [];
+      updateCart();
+      closeCartModal();
+    }
+
+    function addToSearchHistory(product) {
+      const existing = searchHistory.find(i => i.id === product.id);
+      if (!existing) {
+        searchHistory.unshift(product);
+        if (searchHistory.length > 5) searchHistory.pop();
+        renderSearchHistory();
+      }
+    }
+
+    function renderSearchHistory() {
+      const container = document.getElementById('searchHistory');
+      container.innerHTML = searchHistory.length === 0 
+        ? '<p>Belum ada riwayat penelusuran</p>' 
+        : searchHistory.map(p => `
+            <div class="history-item">
+              <strong>${p.name}</strong>
+              <p>Rp ${p.price.toLocaleString('id-ID')} - ${p.shopName}</p>
+            </div>
+          `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+    window.viewShop = viewShop;
+  </script>
+</body>
+</html>
+```
+
+### ✅ Perubahan Utama:
+- **Background intro screen** kini menggunakan gambar placeholder bertema "Cipta Ramya – Produk Unggulan Jogja" dengan overlay gelap agar teks tetap terbaca.
+- Ditambahkan **`text-shadow`** pada teks agar lebih kontras terhadap background gambar.
+- Gambar menggunakan `center/cover no-repeat` untuk responsivitas penuh.
+- Tetap kompatibel dengan **mode gelap/terang** karena overlay gelap menutupi perbedaan latar.
+
+Silakan ganti URL gambar placeholder dengan gambar asli jika sudah tersedia!
